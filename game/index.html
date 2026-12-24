@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Vale — Open World Courier</title>
+<meta name="description" content="An original open-world courier game in one hand-drawn valley: six districts, two bridges, a scooter, a delivery car, a rowboat, fourteen townsfolk and an eight-chapter story.">
+<link rel="icon" href="data:,">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #241a2e;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+  #game {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    cursor: crosshair;
+  }
+  #fallback {
+    position: fixed;
+    inset: auto 16px 16px 16px;
+    color: #ffe9bd;
+    background: rgba(34, 28, 20, 0.85);
+    border: 1px solid rgba(255, 217, 150, 0.55);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 14px;
+    display: none;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Emberfall Vale open world courier game"></canvas>
+<div id="fallback">Emberfall Vale needs JavaScript and a desktop keyboard. WASD to move, E for vehicles, F to talk, M for the valley map.</div>
+<script>
+  window.addEventListener('error', function () {
+    var el = document.getElementById('fallback');
+    if (el) el.style.display = 'block';
+  });
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
